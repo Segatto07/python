@@ -1,6 +1,7 @@
 import mod_msg
 import mod_inputs
 import mod_finaliza
+import mod_aux
 
 def valida_operador():
     while True:
@@ -40,13 +41,18 @@ def mensagem_final(num1, num2, operador, resultado):
 def main():
     start = True
     while start:
+        mod_aux.limpar_tela()
+
         mod_msg.msg_calc_ini()
         num1 = mod_inputs.recebe_float("Digite o primeiro número: ")
         num2 = mod_inputs.recebe_float("Digite o segundo número: ")
         operador = valida_operador()
-        resultado = realiza_calculo(num1, num2, operador)
-        mensagem_final(num1, num2, operador, resultado)
-        start = mod_finaliza.finaliza_programa()
+        if num1 == 0 and operador == "/" or num2 ==0 and operador == "/":
+            print(" Numero 1 ou 2, não pode ser 0 me uma divisão\n")
+        else:
+            resultado = realiza_calculo(num1, num2, operador)
+            mensagem_final(num1, num2, operador, resultado)
+            start = mod_finaliza.finaliza_programa()
 
 if __name__ == "__main__":
     main()

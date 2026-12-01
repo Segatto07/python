@@ -1,6 +1,7 @@
 import mod_msg
 import mod_inputs
 import menu_principal
+import mod_aux
 
 USUARIO =  "Gabriel"
 SENHA = "12345"
@@ -27,7 +28,12 @@ def valida_senha(senha1):
     return senha
 
 def main():
+
+    mod_aux.limpar_tela()
+    
     mod_msg.msg_login_ini()
     usuario_validado = valida_usuario(USUARIO)
     senha_validada = valida_senha(SENHA)
     menu_principal.main()
+    mod_aux.limpar_tela()
+    mod_msg.msg_final_programa()

@@ -1,32 +1,22 @@
 import pyfiglet
 
 def msg_inicial():
-    print("Seja bem vindo ao Sistema\n")
-    mensagem = pyfiglet.figlet_format("COTA-FRETE", font="pagga")
+    print("\nSeja bem vindo ao Sistema\n")
+    mensagem = pyfiglet.figlet_format("COTA-FRETE", font="slant")
     print(mensagem)
 
 def msg_login_ini():
-    print("##############################")
-    print("<<<<<< LOGAR NO SISTEMA >>>>>>")
-    print("##############################\n")
+    print("<<<<<<<<<<<< LOGAR NO SISTEMA >>>>>>>>>>>>\n")
+    
 
 def msg_menu_principal():
-    print("##########################################################")
-    print("<<<<<<<<<<<<<<<<<<<< MENU PRINCIPAL >>>>>>>>>>>>>>>>>>>>>>")
-    print("##########################################################\n")
-    print("##### SAIR - 0 | CALCULADORA - 1 | CALCULA FRETE - 2 #####\n")
+    print(pyfiglet.figlet_format("MENU", font="small"))
+    print(" SAIR - 0 | CALCULADORA - 1 | CALCULA FRETE - 2 \n")
 
 def msg_calc_ini():
-    print("#############################")
-    print("<<<<<<<< CALCULADORA >>>>>>>>")
-    print("#############################\n")
-
+    print(pyfiglet.figlet_format("CALCULADORA", font="small"))
 def msg_cotacao():
-    print("""
-    ==========================================
-            COTAÇÃO FRETE
-    ==========================================
-    """)
+    print(pyfiglet.figlet_format("CATAÇÃO DE FRETE", font="small"))
     print("Aéroportos disponíveis")
     print("1 - Congonhas - SP")
     print("2 - Guarulhos - SP")
@@ -34,31 +24,18 @@ def msg_cotacao():
     print("4 - Pinto Martins - CE")
     print("5 - Eduardo gomes - AM")
 
-def msg_embalagem():
-    print("""
-        =====================================
-                        EMBALAGEM           
-        =====================================
-        """)
-    
-    print(" 1 - Embalagem de papelão")
-    print(" 2 - Embalagem Container")
 
 def msg_final_programa():
-    print("""
-    =================================== SISTEMA ENCERRADO COM SUCESSO===================================
+    print(pyfiglet.figlet_format("PROGRAMA FINALIZADO", font="small"))
+    print("""Obrigado por utilizar nosso sistema!
 
-    Obrigado por utilizar nosso sistema!
+Esperamos que as ferramentas de cotação de frete e cálculo de processamento tenham facilitado suas atividades.
 
-    Esperamos que as ferramentas de cotação de frete e cálculo de processamento tenham facilitado suas atividades.
+Até a próxima!
 
-    Até a próxima!
-
-    Obrigado pela preferência!
+Obrigado pela preferência!
     """)
 
-def msg_menu_principal():
-    print("##########################################################")
-    print("<<<<<<<<<<<<<<<<<<<< MENU PRINCIPAL >>>>>>>>>>>>>>>>>>>>>>")
-    print("##########################################################\n")
-    print("##### SAIR - 0 | PAPELÃO- 1 | CONTAINER - 2 #####\n")
+def msg_embalagem():
+    print(pyfiglet.figlet_format("EMBALAGEM", font="small"))
+    print(" PAPELÃO- 1 | CONTAINER - 2 \n")
