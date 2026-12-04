@@ -5,16 +5,21 @@
 
 import customtkinter as ctk
 from PIL import Image
+from tela_menu import abrir_menu
+
 EMAIL = "cursosenai@gmail.com"
 SENHA = "123"
+login_ok = False
 
 def valida_login():
+    global login_ok
     email_digitado = email.get()
     senha_digitada = senha.get()
 
     if EMAIL == email_digitado and SENHA == senha_digitada:
         status_login.configure(text="Login efetuado com sucesso!", text_color="green", font=("Roboto", 15, "bold"))
-
+        login_ok = True
+        janela.after(1000, janela.destroy)
     else:
         status_login.configure(text="Login ou senha incorretos!", text_color="red", font=("Roboto", 15, "bold"))
 
@@ -29,7 +34,9 @@ janela = ctk.CTk()
 
 #Definindo as dimenções da janela em pixels
 
-janela.geometry("500x500")  # 500 é a largura e 650 e é altura
+janela.geometry("500x600")  # 500 é a largura e 650 e é altura
+#bloquei a maximizar da zanela
+janela.resizable(False, False)
 
 #Definir o titulo para a janela
 janela.title("Login COTA FRETE")
@@ -59,7 +66,7 @@ botao = ctk.CTkButton(janela, text="ACESSAR", font=("Roboto", 12, "bold"), width
 botao.pack(pady=20)
 
 #Criando o campo que mostrará o status de login
-status_login = ctk.CTkLabel(janela)
+status_login = ctk.CTkLabel(janela, text = "")
 status_login.pack(pady=10)
 
 
